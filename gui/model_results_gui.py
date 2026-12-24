@@ -3,7 +3,7 @@ from tkinter import ttk
 
 
 # Values copied from the executed notebook outputs.
-# Accuracy is the notebook's "Within +/-0.25" accuracy.
+# Accuracy values are copied from each notebook's reported accuracy metric.
 MODEL_RESULTS = {
     "Linear Regression": {
         "MAE": (0.0690, 0.1068),
@@ -17,7 +17,14 @@ MODEL_RESULTS = {
         "R2": (0.6336, 0.7063),
         "Accuracy": (91.53, 86.88),
     },
-    "Linear SVR": None,  # Notebook has not been run.
+    # Latest executed "After tuning" result from notebooks/03_linear-svr.ipynb.
+    # This notebook reports accuracy within +/-0.10.
+    "Linear SVR": {
+        "MAE": (0.1579, 0.2274),
+        "RMSE": (0.4009, 0.4395),
+        "R2": (0.0152, -0.1587),
+        "Accuracy": (84.9931, 64.7811),
+    },
     "Decision Tree": {
         "MAE": (0.0529, 0.1164),
         "RMSE": (0.1429, 0.2196),
@@ -83,7 +90,7 @@ class ResultsGUI:
             "mae": "MAE (Train / Test)",
             "rmse": "RMSE (Train / Test)",
             "r2": "R² (Train / Test)",
-            "accuracy": "Within ±0.25 % (Train / Test)",
+            "accuracy": "Accuracy % (Train / Test)",
         }
         widths = {"model": 190, "mae": 145, "rmse": 145, "r2": 135, "accuracy": 210}
         for column, heading in headings.items():
@@ -117,16 +124,13 @@ class ResultsGUI:
 
         for name in selected_names:
             result = MODEL_RESULTS[name]
-            if result is None:
-                values = (name, "Not run", "Not run", "Not run", "Not run")
-            else:
-                values = (
-                    name,
-                    f"{result['MAE'][0]:.4f} / {result['MAE'][1]:.4f}",
-                    f"{result['RMSE'][0]:.4f} / {result['RMSE'][1]:.4f}",
-                    f"{result['R2'][0]:.4f} / {result['R2'][1]:.4f}",
-                    f"{result['Accuracy'][0]:.2f} / {result['Accuracy'][1]:.2f}",
-                )
+            values = (
+                name,
+                f"{result['MAE'][0]:.4f} / {result['MAE'][1]:.4f}",
+                f"{result['RMSE'][0]:.4f} / {result['RMSE'][1]:.4f}",
+                f"{result['R2'][0]:.4f} / {result['R2'][1]:.4f}",
+                f"{result['Accuracy'][0]:.2f} / {result['Accuracy'][1]:.2f}",
+            )
             self.table.insert("", "end", values=values)
 
 
